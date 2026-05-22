@@ -80,23 +80,45 @@ export const ContactSection = () => {
                                 </div>
                             </div>
                         </div>
-                        <div className="pt-8 mt-auto">
-                            <h4 className="font-medium mb-4">Connect With Me</h4>
-                            <div className="flex space-x-4 justify-center">
-                                <a href="https://www.linkedin.com/in/shresthraj13/" target="_blank" rel="noreferrer"
-                                    className="p-3 rounded-full bg-primary/10 hover:bg-primary/20 transition-colors">
-                                    <Linkedin className="h-5 w-5 text-primary" />
-                                </a>
-                                <a href="#" target="_blank" rel="noreferrer"
-                                    className="p-3 rounded-full bg-primary/10 hover:bg-primary/20 transition-colors">
-                                    <Instagram className="h-5 w-5 text-primary" />
-                                </a>
-                                <a href="#" target="_blank" rel="noreferrer"
-                                    className="p-3 rounded-full bg-primary/10 hover:bg-primary/20 transition-colors">
-                                    <Twitter className="h-5 w-5 text-primary" />
-                                </a>
-                            </div>
-                        </div>
+                        <div className="mt-16 space-y-4">
+    <h3 className="text-2xl font-semibold mb-6">Connect With Me</h3>
+    <div className="flex items-start space-x-4">
+        <div className="p-3 rounded-full bg-primary/10">
+            <Linkedin className="h-6 w-6 text-primary" />
+        </div>
+        <div>
+            <h4 className="font-medium">LinkedIn</h4>
+            <a href="https://www.linkedin.com/in/shresthraj13/" target="_blank" rel="noreferrer"
+                className="text-muted-foreground hover:text-primary transition-colors">
+                linkedin.com/in/shresthraj13
+            </a>
+        </div>
+    </div>
+    <div className="flex items-start space-x-4">
+        <div className="p-3 rounded-full bg-primary/10">
+            <Instagram className="h-6 w-6 text-primary" />
+        </div>
+        <div>
+            <h4 className="font-medium">Instagram</h4>
+            <a href="YOUR_INSTAGRAM_URL" target="_blank" rel="noreferrer"
+                className="text-muted-foreground hover:text-primary transition-colors">
+                the_shresthraj_13
+            </a>
+        </div>
+    </div>
+    <div className="flex items-start space-x-4">
+        <div className="p-3 rounded-full bg-primary/10">
+            <Twitter className="h-6 w-6 text-primary" />
+        </div>
+        <div>
+            <h4 className="font-medium">X</h4>
+            <a href="YOUR_TWITTER_URL" target="_blank" rel="noreferrer"
+                className="text-muted-foreground hover:text-primary transition-colors">
+                shresth_013
+            </a>
+        </div>
+    </div>
+</div>
                     </div>
 
                     <div className="bg-card p-8 rounded-lg shadow-xs">
