@@ -2,7 +2,7 @@
 
 A full-stack developer portfolio built to showcase technical projects, GenAI integrations, and professional experience. Designed for both placement recruiters and freelance clients.
 
-🌐 **Live Site:** [your-deployment-url.com](#) <!-- Replace with actual URL -->
+🌐 **Live Site:** https://shresth-portfolio.vercel.app/
 
 ---
 
