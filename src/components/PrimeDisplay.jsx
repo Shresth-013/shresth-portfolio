@@ -13,8 +13,8 @@ export const PrimeDisplay = () => {
                             Raj</span>
                     </h1>
                     <p className="text-lg md:text-xl text-muted-foreground max-2-2xl mx-auto opacity-0 animate-fade-in-delay-3">
-                        Full-Stack developer focused on modern web technologies and Generative AI integration — delivering performant, scalable, and
-                        user-intelligent interfaces with precision and innovation.</p>
+                        I build Full-stack SaaS apps and GenAI-integrated tools — from an AI integrated developer copilot to 
+    production-ready products. Focused on shipping things that actually work.</p>
 
                     <div className="pt-4 opacity-0 animate-fade-in-delay-4">
                         <a href="#projects" className="stellar-button">
