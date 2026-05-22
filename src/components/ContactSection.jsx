@@ -15,11 +15,11 @@ export const ContactSection = () => {
 
         try {
             await emailjs.sendForm(
-                "service_kzxptv7",    
-                "template_3dr748u",     
-                formRef.current,
-                "ep-QGs2PxgvGuFD42"       
-            );
+    import.meta.env.VITE_EMAILJS_SERVICE_ID,
+    import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+    formRef.current,
+    import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+);
 
             toast({
                 title: "Message sent!",
