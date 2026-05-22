@@ -15,10 +15,10 @@ export const ContactSection = () => {
 
         try {
             await emailjs.sendForm(
-                "service_kzxptv7",      // 🔁 replace this
-                "template_3dr748u",     // 🔁 replace this
+                "service_kzxptv7",    
+                "template_3dr748u",     
                 formRef.current,
-                "ep-QGs2PxgvGuFD42"       // 🔁 replace this
+                "ep-QGs2PxgvGuFD42"       
             );
 
             toast({
