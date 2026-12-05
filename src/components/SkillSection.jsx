@@ -1,27 +1,22 @@
 import { useState } from "react";
 import { cn } from "@/lib/utils";
-import { SiHtml5, SiCss3, SiJavascript, SiReact, SiTailwindcss, SiTypescript, SiNextdotjs, SiNodedotjs, SiFigma, SiGithub } from "react-icons/si";
-import { AiOutlineRobot } from "react-icons/ai";
+import { skills } from "@/data/skills";
 
+// Filter chips are derived from the data (first-seen order), so a new category appears automatically.
+// (Phase 5 replaces this filter with grouped cards.)
+const categories = ["all", ...new Set(skills.map((skill) => skill.category))];
 
-const skills = [
-    // Development
-    { name: "HTML/CSS", category: "Development", icon: (<span className="flex items-center gap-1"> <SiHtml5 className="text-orange-500 w-5 h-5" /> <SiCss3 className="text-blue-500 w-5 h-5" /></span>) },
-    { name: "JavaScript", category: "Development", icon: <SiJavascript className="text-yellow-400 w-5 h-5" /> },
-    { name: "React", category: "Development", icon: <SiReact className="text-blue-400 w-5 h-5" /> },
-    { name: "Generative AI", category: "Development", icon: <AiOutlineRobot className="text-purple-400 w-5 h-5" /> },
-    { name: "TypeScript", category: "Development", icon: <SiTypescript className="text-blue-500 w-5 h-5" /> },
-    { name: "Tailwind CSS", category: "Development", icon: <SiTailwindcss className="text-cyan-400 w-5 h-5" /> },
-    { name: "Next.js", category: "Development", icon: <SiNextdotjs style={{ fill: 'grey' }} className="dark:fill-white w-5 h-5" /> },
-    { name: "Node.js", category: "Development", icon: <SiNodedotjs className="text-green-500 w-5 h-5" /> },
-
-    // Tools
-    { name: "Git/GitHub", category: "tools", icon: <SiGithub className="text-gray-300 w-5 h-5" /> },
-    { name: "Figma", category: "tools", icon: <SiFigma className="text-pink-400 w-5 h-5" /> },
-
-];
-const categories = ["all", "Development", "tools"];
-
+const SkillIcons = ({ icons }) => {
+    const rendered = icons.map((item, i) => {
+        const Icon = item.Icon;
+        return <Icon key={i} className={item.className} style={item.style} />;
+    });
+    return rendered.length > 1 ? (
+        <span className="flex items-center gap-1">{rendered}</span>
+    ) : (
+        rendered
+    );
+};
 
 export const SkillSection = () => {
 
@@ -60,7 +55,7 @@ export const SkillSection = () => {
                     <div key={skill.name} className="bg-card p-2 rounded-lg shadow-xs card-hover ">
                         <div className="text-right mt-1 mb-4">
                             <span className="text-sm text-muted-foreground">
-                                {skill.icon}
+                                <SkillIcons icons={skill.icons} />
                             </span>
                         </div>
                         <div className="text-left pb-2">

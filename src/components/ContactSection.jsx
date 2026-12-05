@@ -1,8 +1,14 @@
-import { Mail, Phone, Linkedin, Instagram, Twitter, Send } from "lucide-react";
+import { Mail, Phone, Linkedin, Github, FileText, Send } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 import { useState, useRef } from "react";
 import emailjs from "@emailjs/browser";
+
+import { profile } from "@/data/profile";
+import { getConnectLinks, mailtoLink, telLink } from "@/lib/links";
+
+// Icon per outbound profile; the list itself (and which entries exist) comes from data/profile.js
+const connectIcons = { linkedin: Linkedin, github: Github, resume: FileText };
 
 export const ContactSection = () => {
     const { toast } = useToast();
@@ -15,11 +21,11 @@ export const ContactSection = () => {
 
         try {
             await emailjs.sendForm(
-    import.meta.env.VITE_EMAILJS_SERVICE_ID,
-    import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-    formRef.current,
-    import.meta.env.VITE_EMAILJS_PUBLIC_KEY
-);
+                import.meta.env.VITE_EMAILJS_SERVICE_ID,
+                import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+                formRef.current,
+                import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+            );
 
             toast({
                 title: "Message sent!",
@@ -29,7 +35,7 @@ export const ContactSection = () => {
         } catch {
             toast({
                 title: "Something went wrong !!.",
-                description: "Please try emailing me directly at shresthraj12004@gmail.com",
+                description: `Please try emailing me directly at ${profile.email}`,
                 variant: "destructive",
             });
         } finally {
@@ -44,7 +50,7 @@ export const ContactSection = () => {
                     Let's <span className="text-primary"> Connect</span>
                 </h2>
                 <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-                    Open to internships, freelance projects, and full-time opportunities. 
+                    Open to internships, freelance projects, and full-time opportunities.
                     Whether you have a project in mind or just want to talk tech — I'm always up for it.
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
@@ -58,67 +64,50 @@ export const ContactSection = () => {
                                 <div>
                                     <h4 className="font-medium">Email</h4>
                                     <a
-                                        href="mailto:shresthraj12004@gmail.com"
+                                        href={mailtoLink()}
                                         className="text-muted-foreground hover:text-primary transition-colors"
                                     >
-                                        shresthraj12004@gmail.com
+                                        {profile.email}
                                     </a>
                                 </div>
                             </div>
-                            <div className="flex items-start space-x-4">
-                                <div className="p-3 rounded-full bg-primary/10">
-                                    <Phone className="h-6 w-6 text-primary" />
+                            {profile.phone && (
+                                <div className="flex items-start space-x-4">
+                                    <div className="p-3 rounded-full bg-primary/10">
+                                        <Phone className="h-6 w-6 text-primary" />
+                                    </div>
+                                    <div>
+                                        <h4 className="font-medium">Phone</h4>
+                                        <a
+                                            href={telLink()}
+                                            className="text-muted-foreground hover:text-primary transition-colors"
+                                        >
+                                            {profile.phone}
+                                        </a>
+                                    </div>
                                 </div>
-                                <div>
-                                    <h4 className="font-medium">Phone</h4>
-                                    <a
-                                        href="tel:+918340784264"
-                                        className="text-muted-foreground hover:text-primary transition-colors"
-                                    >
-                                        +91 8340784264
-                                    </a>
-                                </div>
-                            </div>
+                            )}
                         </div>
                         <div className="mt-16 space-y-4">
-    <h3 className="text-2xl font-semibold mb-6">Connect With Me</h3>
-    <div className="flex items-start space-x-4">
-        <div className="p-3 rounded-full bg-primary/10">
-            <Linkedin className="h-6 w-6 text-primary" />
-        </div>
-        <div>
-            <h4 className="font-medium">LinkedIn</h4>
-            <a href="https://www.linkedin.com/in/shresthraj13/" target="_blank" rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors">
-                linkedin.com/in/shresthraj13
-            </a>
-        </div>
-    </div>
-    <div className="flex items-start space-x-4">
-        <div className="p-3 rounded-full bg-primary/10">
-            <Instagram className="h-6 w-6 text-primary" />
-        </div>
-        <div>
-            <h4 className="font-medium">Instagram</h4>
-            <a href="YOUR_INSTAGRAM_URL" target="_blank" rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors">
-                the_shresthraj_13
-            </a>
-        </div>
-    </div>
-    <div className="flex items-start space-x-4">
-        <div className="p-3 rounded-full bg-primary/10">
-            <Twitter className="h-6 w-6 text-primary" />
-        </div>
-        <div>
-            <h4 className="font-medium">X</h4>
-            <a href="YOUR_TWITTER_URL" target="_blank" rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors">
-                shresth_013
-            </a>
-        </div>
-    </div>
-</div>
+                            <h3 className="text-2xl font-semibold mb-6">Connect With Me</h3>
+                            {getConnectLinks().map(({ key, label, href, text }) => {
+                                const Icon = connectIcons[key];
+                                return (
+                                    <div key={key} className="flex items-start space-x-4">
+                                        <div className="p-3 rounded-full bg-primary/10">
+                                            <Icon className="h-6 w-6 text-primary" />
+                                        </div>
+                                        <div>
+                                            <h4 className="font-medium">{label}</h4>
+                                            <a href={href} target="_blank" rel="noopener noreferrer"
+                                                className="text-muted-foreground hover:text-primary transition-colors">
+                                                {text}
+                                            </a>
+                                        </div>
+                                    </div>
+                                );
+                            })}
+                        </div>
                     </div>
 
                     <div className="bg-card p-8 rounded-lg shadow-xs">

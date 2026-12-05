@@ -1,14 +1,12 @@
 import { cn } from "@/lib/utils";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { navItems } from "@/data/navigation";
+import { profile } from "@/data/profile";
 
-const navItems = [
-    { name: "Home", href: "#hero" },
-    { name: "About", href: "#about" },
-    { name: "Skills", href: "#skills" },
-    { name: "Projects", href: "#projects" },
-    { name: "Contact", href: "#contact" },
-];
+const [firstName, ...restName] = profile.name.split(" ");
+const lastName = restName.join(" ");
+
 
 export const Navbar = () => {
     const [isScrolled, setIsScrolled] = useState(false);
@@ -63,8 +61,8 @@ export const Navbar = () => {
                 <div className="container flex items-center justify-between pr-18">
                     <a className="text-xl font-bold text-primary flex items-center" href="#hero">
                         <span className="relative z-10">
-                            <span className="text-glow text-foreground">Shresth</span>{" "}
-                            Raj
+                           <span className="text-glow text-foreground">{firstName}</span>{" "}
+                            {lastName}
                         </span>
                     </a>
 

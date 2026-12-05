@@ -1,4 +1,5 @@
 import { Briefcase, Code, User } from "lucide-react";
+import { profile } from "@/data/profile";
 
 
 export const AboutSection = () => {
@@ -32,7 +33,7 @@ export const AboutSection = () => {
                             </a>
 
                             <a
-                                href="https://drive.google.com/file/d/12rrVeIDXDRYQoQ7znOjdNgMymow0pE48/view" target="_blank" rel="noopener noreferrer"
+                                href={profile.resumeUrl} target="_blank" rel="noopener noreferrer"
                                 className="px-6 py-2 rounded-full border border-primary text-primary hover:bg-primary/10 transition-colors duration-300">
                                 My Resume
                             </a>
