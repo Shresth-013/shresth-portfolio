@@ -26,7 +26,7 @@ export const ContactSection = () => {
                 description: "Thanks for reaching out — I'll get back to you within 24 hours.",
             });
             formRef.current.reset();
-        } catch (error) {
+        } catch {
             toast({
                 title: "Something went wrong !!.",
                 description: "Please try emailing me directly at shresthraj12004@gmail.com",
@@ -88,7 +88,7 @@ export const ContactSection = () => {
         </div>
         <div>
             <h4 className="font-medium">LinkedIn</h4>
-            <a href="https://www.linkedin.com/in/shresthraj13/" target="_blank" rel="noreferrer"
+            <a href="https://www.linkedin.com/in/shresthraj13/" target="_blank" rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-primary transition-colors">
                 linkedin.com/in/shresthraj13
             </a>
@@ -100,7 +100,7 @@ export const ContactSection = () => {
         </div>
         <div>
             <h4 className="font-medium">Instagram</h4>
-            <a href="YOUR_INSTAGRAM_URL" target="_blank" rel="noreferrer"
+            <a href="YOUR_INSTAGRAM_URL" target="_blank" rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-primary transition-colors">
                 the_shresthraj_13
             </a>
@@ -112,7 +112,7 @@ export const ContactSection = () => {
         </div>
         <div>
             <h4 className="font-medium">X</h4>
-            <a href="YOUR_TWITTER_URL" target="_blank" rel="noreferrer"
+            <a href="YOUR_TWITTER_URL" target="_blank" rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-primary transition-colors">
                 shresth_013
             </a>

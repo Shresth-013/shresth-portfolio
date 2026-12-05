@@ -30,4 +30,11 @@ export default [
       ],
     },
   },
+  {
+    // Node-side config files (use __dirname, process, etc.)
+    files: ['vite.config.js', 'eslint.config.js'],
+    languageOptions: {
+      globals: globals.node,
+    },
+  },
 ]
