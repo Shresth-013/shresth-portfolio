@@ -47,7 +47,7 @@ export const ProjectSection = () => {
                     {projects.map((project, key) => (
                         <div
                             key={key}
-                            className="group bg-card rounded-lg overflow-hidden shadow-xs card-hover"
+                            className="group bg-card rounded-lg overflow-hidden shadow-xs card-hover text-left"
                         >
                             <div className="h-48 overflow-hidden">
                                 <img
@@ -60,7 +60,7 @@ export const ProjectSection = () => {
                             <div className="p-6">
                                 <div className="flex flex-wrap gap-2 mb-4">
                                     {project.tags.map((tag) => (
-                                        <span className="px-2 py-1 text-xs font-medium border rounded-full bg-primary/20 text-secondary-foreground">
+                                        <span key={tag} className="px-2 py-1 text-xs font-medium border rounded-full bg-primary/20 text-secondary-foreground">
                                             {tag}
                                         </span>
                                     ))}
@@ -73,15 +73,15 @@ export const ProjectSection = () => {
                                 <div className="flex justify-between items-center">
                                     <div className="flex space-x-3">
                                         <a
-                                            href={project.demoUrl}
-                                            target="_blank"
+                                            href={project.demoUrl} aria-label={`${project.title} live demo`}
+                                            target="_blank" rel="noopener noreferrer"
                                             className="text-foreground/80 hover:text-primary transition-colors duration-300"
                                         >
                                             <ExternalLink size={20} />
                                         </a>
                                         <a
-                                            href={project.githubUrl}
-                                            target="_blank"
+                                            href={project.githubUrl} aria-label={`${project.title} source code on GitHub`}
+                                            target="_blank" rel="noopener noreferrer"
                                             className="text-foreground/80 hover:text-primary transition-colors duration-300"
                                         >
                                             <Github size={20} />
@@ -96,7 +96,7 @@ export const ProjectSection = () => {
                 <div className="text-center mt-12">
                     <a
                         className="stellar-button w-fit flex items-center mx-auto gap-2"
-                        target="_blank"
+                        target="_blank" rel="noopener noreferrer"
                         href="https://github.com/Shresth-013"
                     >
                         Check My Github <ArrowRight size={16} />

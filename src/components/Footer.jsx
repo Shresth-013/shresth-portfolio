@@ -6,10 +6,10 @@ export const Footer = () => {
       {" "}
       <p className="text-sm text-muted-foreground">
         {" "}
-        &copy; {new Date().getFullYear()} Shresth.co. All rights reserved.
+        &copy; {new Date().getFullYear()} Shresth Raj. All rights reserved.
       </p>
       <a
-        href="#hero"
+        href="#hero" aria-label="Back to top"
         className="p-2 rounded-full bg-primary/10 hover:bg-primary/20 text-primary transition-colors"
       >
         <ArrowUp size={20} />

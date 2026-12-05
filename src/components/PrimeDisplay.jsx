@@ -12,7 +12,7 @@ export const PrimeDisplay = () => {
                         <span className="text-gradient ml-2 opacity-0 animate-fade-in-delay-2" >{" "}
                             Raj</span>
                     </h1>
-                    <p className="text-lg md:text-xl text-muted-foreground max-2-2xl mx-auto opacity-0 animate-fade-in-delay-3">
+                    <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto opacity-0 animate-fade-in-delay-3">
                         I build Full-stack SaaS apps and GenAI-integrated tools — from an AI integrated developer copilot to 
     production-ready products. Focused on shipping things that actually work.</p>
 

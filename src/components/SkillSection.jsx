@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { cn } from "@/lib/utils";
-import { SiHtml5, SiCss3, SiJavascript, SiReact, SiTailwindcss, SiTypescript, SiNextdotjs, SiNodedotjs, SiFigma, SiGithub, SiOpenai } from "react-icons/si";
+import { SiHtml5, SiCss3, SiJavascript, SiReact, SiTailwindcss, SiTypescript, SiNextdotjs, SiNodedotjs, SiFigma, SiGithub } from "react-icons/si";
 import { AiOutlineRobot } from "react-icons/ai";
 
 
@@ -39,37 +39,34 @@ export const SkillSection = () => {
             </h2>
 
             <div className="flex flex-wrap justify-center gap-4 mb-12">
-                {categories.map((category, key) => (
+                {categories.map((category) => (
                     <button
-                        key={key}
+                        key={category}
                         onClick={() => setActiveCategory(category)}
+                        aria-pressed={activeCategory === category}
                         className={cn(
                             "px-5 py-2 rounded-full transition-colors duration-300 capitalize",
                             activeCategory === category
                                 ? "bg-primary text-primary-foreground"
-                                : "bg-secondary/70 text-forefround hover:bd-secondary"
+                                : "bg-secondary/70 text-foreground hover:bg-secondary"
                         )}
                     >
                         {category} </button>
                 ))}
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg-grid-cols-3 gap-6">
-                {filteredSkills.map((skill, key) => (
-                    <div key={key} className="bg-card p-2 rounded-lg shadow-xs card-hover ">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {filteredSkills.map((skill) => (
+                    <div key={skill.name} className="bg-card p-2 rounded-lg shadow-xs card-hover ">
                         <div className="text-right mt-1 mb-4">
                             <span className="text-sm text-muted-foreground">
                                 {skill.icon}
                             </span>
                         </div>
-                        <div className="text-left mb-4">
+                        <div className="text-left pb-2">
                             <h3 className="font-semibold text-base">
                                 {skill.name} </h3>
                         </div>
-                        <div className="w-full bg-secondary/50 h-2 rounded-full overflow-hidden">
-                            <div className="bg-primary h-2 rounded-full origin-left animate-[grow_1.5s_ease-out]" />
-                        </div>
-
                     </div>
                 ))}
             </div>
