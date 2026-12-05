@@ -28,7 +28,7 @@ export const ContactSection = () => {
             formRef.current.reset();
         } catch (error) {
             toast({
-                title: "Something went wrong.",
+                title: "Something went wrong !!.",
                 description: "Please try emailing me directly at shresthraj12004@gmail.com",
                 variant: "destructive",
             });
