@@ -54,15 +54,67 @@ src/
 │   └── use-toast.js
 ├── lib/
 │   └── utils.js
+|   └── links.js
 ├── pages/
 │   ├── Home.jsx
 │   └── NotFound.jsx
+|──data/
+|   ├── navigation.js
+│   └── profile.js
+|   ├── projects.js
+│   └── skills.js
 ├── App.jsx
 ├── index.css
 └── main.jsx
 ```
 
 ---
+
+## Content & Data
+
+All site content lives in `src/data/`. Components only render it, so updating the site is a data edit, not a component edit.
+
+| File | What it controls |
+|---|---|
+| `src/data/profile.js` | Name, email, phone, resume link, GitHub/LinkedIn |
+| `src/data/projects.js` | Project cards |
+| `src/data/skills.js` | Skills section |
+| `src/data/navigation.js` | Navbar sections |
+| `src/lib/links.js` | Builds mailto/tel/profile links from `profile.js` |
+
+### How to add a project
+
+1. Put a screenshot in `public/projects/` (WebP or PNG, ideally under 200 KB).
+2. Append an object to the array in `src/data/projects.js`:
+
+```js
+{
+  slug: "my-new-project",            // unique, URL-safe
+  title: "My New Project",
+  shortDescription: "One or two sentences on what it does.",
+  category: "fullstack",             // "fullstack" | "ai" | "devtools" | "backend"
+  featured: true,
+  status: "live",                    // "live" | "in-progress" (omit if neither is accurate)
+  image: "/projects/my-new-project.png",
+  imageAlt: "Screenshot of My New Project",
+  tags: ["React", "Node.js"],
+  links: {
+    demo: "https://...",             // omit the key to hide the demo icon
+    github: "https://github.com/...",
+  },
+  // role: "What I personally built",   // only add once you have verified wording
+},
+```
+
+3. Save. The card appears; links you leave out never render (no dead `#` links).
+
+### Adding a skill / changing links
+
+- Skill: append to `src/data/skills.js` (pick an icon from `react-icons`). Only list skills you have actually used.
+- Resume, GitHub, LinkedIn, email: edit `src/data/profile.js`. A social entry you remove disappears from the site.
+
+---
+
 
 ## Getting Started
 
