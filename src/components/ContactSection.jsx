@@ -46,7 +46,7 @@ export const ContactSection = () => {
     return (
         <section id="contact" className="py-24 px-4 relative bg-secondary/30">
             <div className="container mx-auto max-w-5xl">
-                <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">
+                <h2 className="reveal text-3xl md:text-4xl font-bold mb-4 text-center">
                     Let's <span className="text-primary"> Connect</span>
                 </h2>
                 <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
@@ -54,7 +54,7 @@ export const ContactSection = () => {
                     Whether you have a project in mind or just want to talk tech — I'm always up for it.
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-                    <div className="flex flex-col h-full">
+                    <div className="reveal flex flex-col h-full">
                         <h3 className="text-2xl font-semibold mb-6">Contact Information</h3>
                         <div className="space-y-6 mt-12">
                             <div className="flex items-start space-x-4">
@@ -110,7 +110,7 @@ export const ContactSection = () => {
                         </div>
                     </div>
 
-                    <div className="bg-card p-8 rounded-lg shadow-xs">
+                    <div className="reveal bg-card p-8 rounded-lg shadow-xs">
                         <h3 className="text-2xl font-semibold mb-6">Send a Message</h3>
                         <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
                             <div>

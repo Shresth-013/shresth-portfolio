@@ -7,11 +7,11 @@ export const AboutSection = () => {
         <section id="about" className="py-24 px-4 relative">
             {" "}
             <div className="container mx-auto max-w-5xl">
-                <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">
+                <h2 className="reveal text-3xl md:text-4xl font-bold mb-12 text-center">
                     About <span className="text-primary">Me</span>
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-                    <div className="space-y-6 text-center md:text-left">
+                   <div className="reveal space-y-6 text-center md:text-left">
                         <h3 className="text-2xl font-semibold">
                             Web Developer & AI-Driven Engineer of the Modern Web
                         </h3>
@@ -41,7 +41,7 @@ export const AboutSection = () => {
                     </div>
 
                     <div className="grid grid-cols-1 gap-6">
-                        <div className="gradient-border p-6 card-hover">
+                        <div className="reveal gradient-border p-6 card-hover">
                             <div className="flex items-start gap-4">
                                 <div className="p-3 rounded-full bg-primary/10">
                                     <Code className="h-6 w-6 text-primary" />
@@ -55,7 +55,7 @@ export const AboutSection = () => {
                                 </div>
                             </div>
                         </div>
-                        <div className="gradient-border p-6 card-hover">
+                       <div className="reveal gradient-border p-6 card-hover">
                             <div className="flex items-start gap-4">
                                 <div className="p-3 rounded-full bg-primary/10">
                                     <User className="h-6 w-6 text-primary" />
@@ -69,7 +69,7 @@ export const AboutSection = () => {
                                 </div>
                             </div>
                         </div>
-                        <div className="gradient-border p-6 card-hover">
+                        <div className="reveal gradient-border p-6 card-hover">
                             <div className="flex items-start gap-4">
                                 <div className="p-3 rounded-full bg-primary/10">
                                     < Briefcase className="h-6 w-6 text-primary" />
