@@ -29,7 +29,7 @@ export const profile = {
   tagline,
   headline: `${role} | ${tagline}`,
   valueStatement:
-    "I turn AI APIs into products people can actually use — Next.js and React on the front, Node.js on the back, databases and background jobs in between.",
+    "I turn ideas into impactful digital products — combining thoughtful engineering, modern technologies, and AI to solve real-world problems.",
   focus: ["Next.js", "React", "Node.js", "GenAI"],
   availability:
     "Open to Full-Time Opportunities, Internships, Freelance Projects & Collaborations.",
