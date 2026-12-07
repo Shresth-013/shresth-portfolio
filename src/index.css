@@ -131,8 +131,12 @@
   *{
     @apply border-border;
   }
-  html{
+    html{
     @apply scroll-smooth;
+  }
+  /* Anchor jumps (nav clicks, skip link) never tuck a section's top under the fixed navbar */
+  section[id]{
+    scroll-margin-top: 3rem;
   }
   body{
     @apply bg-background text-foreground transition-colors duration-300;
@@ -213,6 +217,15 @@
   padding:0;
 }
 
+/* Scroll reveal (see hooks/use-scroll-reveal.js). Elements are only hidden once the hook
+   has marked them "pending", so nothing stays hidden if JS fails. */
+[data-reveal="pending"]{
+  opacity:0;
+}
+[data-reveal="visible"]{
+  animation: fade-in 0.7s ease-out forwards;
+}
+
 /* Accessibility: honour the OS "reduce motion" setting.
    Fade-ins are neutralised to their END state so content never stays hidden. */
 @media (prefers-reduced-motion: reduce){
@@ -224,6 +237,13 @@
     opacity:1 !important;
     transform:none !important;
   }
+
+    [data-reveal]{
+    animation:none !important;
+    opacity:1 !important;
+    transform:none !important;
+  }
+  
   .meteor{
     display:none !important;
   }

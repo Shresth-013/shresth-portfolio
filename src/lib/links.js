@@ -27,3 +27,22 @@ export const getConnectLinks = () => {
 
   return links;
 };
+
+
+/**
+ * Resume link attributes. A hosted file ("/resume.pdf") downloads; any external URL
+ * (e.g. Google Drive) opens in a new tab.
+ *
+ * @returns {{ href: string, hosted: boolean, props: Record<string, string | boolean> } | null}
+ */
+export const getResumeLink = () => {
+  const href = profile.resumeUrl;
+  if (!href) return null;
+
+  const hosted = href.startsWith("/");
+  return {
+    href,
+    hosted,
+    props: hosted ? { download: true } : { target: "_blank", rel: "noopener noreferrer" },
+  };
+};
