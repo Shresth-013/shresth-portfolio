@@ -26,8 +26,8 @@ export const ThemeToggle = () => {
             aria-label="Toggle dark mode"
             aria-pressed={isDarkMode}
             className={cn(
-                "fixed top-4 right-4 z-50 p-2 rounded-full transition-colors duration-300",
-                "focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors duration-300",
+                "hover:bg-primary/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             )}
         >
             {isDarkMode ? (
